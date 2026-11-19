@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import BrandMark from "./BrandMark.jsx";
+import PushToggle from "./PushToggle.jsx";
 
 export default function Sidebar() {
   const navigate = useNavigate();
@@ -163,6 +164,8 @@ export default function Sidebar() {
             </button>
           </div>
 
+          <PushToggle />
+
           <button
             onClick={handleLogout}
             className="w-full bg-gray-100 hover:bg-red-100 text-gray-700 hover:text-red-500 px-4 py-2 rounded-lg text-sm"
@@ -192,6 +195,8 @@ export default function Sidebar() {
               Upgrade
             </button>
           </div>
+
+          <PushToggle />
 
           <button
             onClick={handleLogout}
