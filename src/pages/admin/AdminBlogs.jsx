@@ -135,7 +135,7 @@ export default function AdminBlogs() {
         <h1 className="text-xl font-semibold text-gray-800">Blogs</h1>
         <button
           onClick={openNew}
-          className="flex items-center gap-1.5 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm px-3 py-2"
+          className="flex items-center gap-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-3 py-2"
         >
           <Plus size={16} /> New post
         </button>
@@ -236,7 +236,7 @@ export default function AdminBlogs() {
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+                  className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 {duplicateBlog && (
                   <p className="mt-1 text-xs text-amber-600">
@@ -268,7 +268,7 @@ export default function AdminBlogs() {
                 <input
                   value={form.tags}
                   onChange={(e) => setForm({ ...form, tags: e.target.value })}
-                  className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+                  className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
               <div>
@@ -304,7 +304,7 @@ export default function AdminBlogs() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-pink-500 hover:bg-pink-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60"
+                className="rounded-lg bg-brand-500 hover:bg-brand-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60"
               >
                 {saving ? "Saving…" : "Save"}
               </button>

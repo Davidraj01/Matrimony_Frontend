@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { getStories } from "../services/storyApi";
 import { IMAGE_BASE_URL } from "../services/config";
 import { COLORS } from "../../utils/colors.js";
+import { useBrand } from "../hooks/useBrand.js";
 import { PLACEHOLDER_IMAGE } from "../../utils/placeholder.js";
 
 const imageUrl = (path) => {
@@ -12,6 +13,7 @@ const imageUrl = (path) => {
 };
 
 export default function SuccessStories() {
+  const brand = useBrand();
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -33,7 +35,7 @@ export default function SuccessStories() {
       <div className={`p-6 rounded-xl text-white bg-gradient-to-r ${COLORS.primary}`}>
         <h2 className="text-xl md:text-2xl font-bold">Success Stories</h2>
         <p className="text-sm opacity-90 mt-1">
-          Real couples who found each other on Royal Matrimony
+          Real couples who found each other on {brand.name}
         </p>
       </div>
 

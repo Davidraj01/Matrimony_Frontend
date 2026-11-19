@@ -151,7 +151,7 @@ export default function Profile() {
   return (
     <div className="w-full p-3 md:p-6 bg-gray-50 min-h-screen overflow-x-hidden">
       {/* HEADER */}
-      <div className="bg-gradient-to-r from-pink-600 to-rose-500 text-white p-4 md:p-6 rounded-xl flex flex-col sm:flex-row gap-4 justify-between items-center overflow-hidden">
+      <div className="bg-gradient-to-r from-brand-600 to-brand-400 text-white p-4 md:p-6 rounded-xl flex flex-col sm:flex-row gap-4 justify-between items-center overflow-hidden">
         <div className="flex flex-row gap-4 items-center w-full sm:w-auto min-w-0">
           <img
             src={imageUrl(profile?.profilePic)}
@@ -216,7 +216,7 @@ export default function Profile() {
 
           <button
             onClick={editMode ? handleSave : () => setEditMode(true)}
-            className="bg-white text-pink-600 px-4 py-2 rounded-lg font-semibold shadow-sm hover:bg-gray-100 transition-colors text-sm whitespace-nowrap shrink-0 w-auto"
+            className="bg-white text-brand-600 px-4 py-2 rounded-lg font-semibold shadow-sm hover:bg-gray-100 transition-colors text-sm whitespace-nowrap shrink-0 w-auto"
           >
             {editMode ? "Save" : "Edit"}
           </button>
@@ -233,7 +233,7 @@ export default function Profile() {
               className={`flex-shrink-0 px-5 py-2 text-sm font-medium rounded-full transition-all duration-200
                 ${
                   activeTab === tab
-                    ? "bg-pink-600 text-white shadow-md shadow-pink-200"
+                    ? "bg-brand-600 text-white shadow-md shadow-brand-200"
                     : "bg-white text-gray-500 hover:bg-gray-200"
                 }`}
             >
@@ -255,7 +255,7 @@ export default function Profile() {
                 rows="4"
                 value={profile.bio || ""}
                 onChange={(e) => handleChange("bio", e.target.value)}
-                className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+                className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
               />
             ) : (
               <p className="text-gray-600 whitespace-pre-line">
@@ -450,7 +450,7 @@ export default function Profile() {
                   });
                   setNewInterest("");
                 }}
-                className="bg-pink-600 text-white px-4"
+                className="bg-brand-600 text-white px-4"
               >
                 Add
               </button>
@@ -460,7 +460,7 @@ export default function Profile() {
               {profile.interests?.map((item, i) => (
                 <span
                   key={i}
-                  className="bg-pink-100 px-3 py-1 rounded-full text-sm"
+                  className="bg-brand-100 px-3 py-1 rounded-full text-sm"
                 >
                   {item}
                 </span>

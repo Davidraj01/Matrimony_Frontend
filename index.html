@@ -1,24 +1,35 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!--
+      These SEO tags, the theme color, and Google Analytics are now all
+      admin-editable (Admin Panel > Settings > SEO/Branding) and get applied
+      live by src/context/BrandContext.jsx on load — this file's copies are
+      only the pre-hydration fallback crawlers see before React mounts, and
+      BrandContext strips/replaces every [data-static-seo] tag below once it
+      has real data. Nothing here needs hand-editing per client anymore;
+      edit it only to change what an unconfigured first deploy shows before
+      anyone has touched Settings yet.
+    -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Royal Matrimony — Find Verified Brides &amp; Grooms | Trusted Matchmaking Site</title>
+    <title data-static-seo>Royal Matrimony — Find Verified Brides &amp; Grooms | Trusted Matchmaking Site</title>
     <meta
       data-static-seo
       name="description"
       content="Royal Matrimony helps you find your perfect life partner with verified profiles, secure matchmaking, and a trusted, privacy-first experience. Start your journey to a happy married life today."
     />
     <meta
+      data-static-seo
       name="keywords"
       content="matrimony, matrimonial site, matrimony site, shaadi, marriage bureau, find bride, find groom, wedding matchmaking, Indian matrimony, verified profiles, life partner, online matrimony, marriage matching, free matrimony site"
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#e94e77" />
+    <meta name="theme-color" content="#9b1c2c" />
 
     <!-- Open Graph -->
     <meta data-static-seo property="og:type" content="website" />
-    <meta property="og:site_name" content="Royal Matrimony" />
+    <meta data-static-seo property="og:site_name" content="Royal Matrimony" />
     <meta data-static-seo property="og:title" content="Royal Matrimony — Find Verified Brides & Grooms" />
     <meta
       data-static-seo
@@ -35,15 +46,9 @@
       content="Verified profiles, secure matchmaking, and a trusted experience. Start your journey to a happy married life."
     />
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-STQXS698N0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-STQXS698N0');
-</script>
+    <!-- Google tag (gtag.js) is now loaded dynamically from the admin's
+         Settings > SEO > Google Analytics ID instead of hardcoded here —
+         see loadGoogleAnalytics() in src/context/BrandContext.jsx. -->
   </head>
   <body>
     <div id="root"></div>

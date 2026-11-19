@@ -32,7 +32,7 @@ export default function ConfirmModal({
             onClick={onConfirm}
             disabled={loading}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60 ${
-              danger ? "bg-red-600 hover:bg-red-700" : "bg-pink-500 hover:bg-pink-600"
+              danger ? "bg-red-600 hover:bg-red-700" : "bg-brand-500 hover:bg-brand-600"
             }`}
           >
             {loading ? "Please wait…" : confirmLabel}

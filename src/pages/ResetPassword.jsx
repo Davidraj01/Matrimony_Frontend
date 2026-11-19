@@ -57,7 +57,7 @@ export default function ResetPassword() {
           placeholder="New Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border p-3 rounded mb-4 outline-none focus:ring-2 focus:ring-pink-300"
+          className="w-full border p-3 rounded mb-4 outline-none focus:ring-2 focus:ring-brand-300"
         />
 
         <input
@@ -65,12 +65,12 @@ export default function ResetPassword() {
           placeholder="Confirm Password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          className="w-full border p-3 rounded mb-4 outline-none focus:ring-2 focus:ring-pink-300"
+          className="w-full border p-3 rounded mb-4 outline-none focus:ring-2 focus:ring-brand-300"
         />
 
         <button
           onClick={handleReset}
-          className="w-full bg-pink-500 hover:bg-pink-600 transition text-white py-3 rounded font-semibold"
+          className="w-full bg-brand-500 hover:bg-brand-600 transition text-white py-3 rounded font-semibold"
         >
           Update Password
         </button>

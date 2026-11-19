@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* White-label brand palette — every bg-/text-/border-brand-* and
+   bg-/text-gold-* utility in the app resolves from these variables, so a
+   new client's color scheme is a one-file edit instead of hunting through
+   every page. Current values are Royal Matrimony's own maroon-and-gold
+   identity (see their marketing kit) — swap them per deployment. */
+@theme {
+  --color-brand-50: #fdf2f3;
+  --color-brand-100: #fbdfe2;
+  --color-brand-200: #f4b8c0;
+  --color-brand-300: #e88b97;
+  --color-brand-400: #c23c4f;
+  --color-brand-500: #9b1c2c;
+  --color-brand-600: #7a1220;
+  --color-brand-700: #5c0d18;
+
+  --color-gold-50: #fbf6e7;
+  --color-gold-100: #f5e9bf;
+  --color-gold-300: #e8c766;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a9841d;
+}
+
 body {
   background-color: #f9fafb;
 }

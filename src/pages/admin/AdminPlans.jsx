@@ -39,7 +39,7 @@ function PlanCard({ plan, onSaved }) {
           min={0}
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+          className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
         />
       </div>
       <div>
@@ -50,13 +50,13 @@ function PlanCard({ plan, onSaved }) {
           rows={4}
           value={features}
           onChange={(e) => setFeatures(e.target.value)}
-          className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+          className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
         />
       </div>
       <button
         onClick={save}
         disabled={saving}
-        className="rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm px-4 py-2 disabled:opacity-60"
+        className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
       >
         {saving ? "Saving…" : "Save changes"}
       </button>
@@ -145,7 +145,7 @@ export default function AdminPlans() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, email or phone…"
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-pink-500"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-brand-500"
           />
         </form>
 
@@ -155,7 +155,7 @@ export default function AdminPlans() {
               <li
                 key={u._id}
                 onClick={() => pickUser(u)}
-                className="px-3 py-2 text-sm hover:bg-pink-50 cursor-pointer flex justify-between"
+                className="px-3 py-2 text-sm hover:bg-brand-50 cursor-pointer flex justify-between"
               >
                 <span>{u.name}</span>
                 <span className="text-gray-400 capitalize">{u.subscription}</span>
@@ -194,7 +194,7 @@ export default function AdminPlans() {
               <button
                 onClick={applySubscription}
                 disabled={applying}
-                className="rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm px-3 py-1.5 disabled:opacity-60"
+                className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-3 py-1.5 disabled:opacity-60"
               >
                 {applying ? "Applying…" : "Apply"}
               </button>

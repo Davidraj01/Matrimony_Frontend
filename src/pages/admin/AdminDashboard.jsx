@@ -52,7 +52,7 @@ export default function AdminDashboard() {
             {trend.map((d) => (
               <div key={d._id} className="flex-1 flex flex-col items-center gap-1">
                 <div
-                  className="w-full rounded-t bg-pink-400"
+                  className="w-full rounded-t bg-brand-400"
                   style={{ height: `${(d.count / maxCount) * 100}%`, minHeight: 4 }}
                   title={`${d.count} signups`}
                 />

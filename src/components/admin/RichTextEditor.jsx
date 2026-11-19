@@ -29,7 +29,7 @@ const ToolbarButton = ({ onClick, active, disabled, title, children }) => (
     disabled={disabled}
     title={title}
     className={`p-1.5 rounded-md text-gray-600 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent ${
-      active ? "bg-pink-50 text-pink-600" : ""
+      active ? "bg-brand-50 text-brand-600" : ""
     }`}
   >
     {children}
@@ -51,7 +51,7 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
     editorProps: {
       attributes: {
         class:
-          "blog-content min-h-[200px] max-w-none rounded-b-lg border border-t-0 border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-pink-500",
+          "blog-content min-h-[200px] max-w-none rounded-b-lg border border-t-0 border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-500",
       },
     },
     onUpdate: ({ editor }) => onChange(editor.getHTML()),

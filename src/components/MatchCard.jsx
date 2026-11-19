@@ -198,7 +198,7 @@ export default function MatchCard({ user, matchPercent = 75 }) {
 
         {/* MATCH */}
         <motion.p
-          className="text-pink-500 text-xs mt-2 font-semibold"
+          className="text-brand-500 text-xs mt-2 font-semibold"
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
@@ -214,8 +214,8 @@ export default function MatchCard({ user, matchPercent = 75 }) {
             disabled={sent || loading}
             className={`flex-1 rounded p-2 border transition ${
               sent
-                ? "bg-pink-100 text-pink-400 cursor-not-allowed"
-                : "text-pink-500 hover:bg-pink-50"
+                ? "bg-brand-100 text-brand-400 cursor-not-allowed"
+                : "text-brand-500 hover:bg-brand-50"
             }`}
             whileHover={!sent ? { scale: 1.05, backgroundColor: "#fce7f3" } : {}}
             whileTap={!sent ? { scale: 0.95 } : {}}

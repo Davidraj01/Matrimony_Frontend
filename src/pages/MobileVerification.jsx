@@ -173,7 +173,7 @@ export default function MobileVerification() {
           onChange={(e) =>
             setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))
           }
-          className="w-full border p-2 rounded mb-3 outline-none focus:ring-2 focus:ring-pink-300"
+          className="w-full border p-2 rounded mb-3 outline-none focus:ring-2 focus:ring-brand-300"
         />
 
         <button
@@ -182,7 +182,7 @@ export default function MobileVerification() {
           className={`w-full text-white py-2 rounded mb-4 transition ${
             timer > 0
               ? "bg-gray-400 cursor-not-allowed"
-              : "bg-pink-500 hover:bg-pink-600"
+              : "bg-brand-500 hover:bg-brand-600"
           }`}
         >
           {loading
@@ -209,7 +209,7 @@ export default function MobileVerification() {
               ref={(el) => (inputsRef.current[index] = el)}
               onChange={(e) => handleChange(e.target, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="w-12 h-12 text-center border rounded text-lg outline-none focus:ring-2 focus:ring-pink-300"
+              className="w-12 h-12 text-center border rounded text-lg outline-none focus:ring-2 focus:ring-brand-300"
             />
           ))}
         </div>

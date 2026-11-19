@@ -7,8 +7,13 @@ import { getBlogBySlug } from "../services/blogApi";
 import { IMAGE_BASE_URL } from "../services/config";
 import { PLACEHOLDER_IMAGE } from "../../utils/placeholder.js";
 import { sanitizeBlogHtml, htmlToExcerpt } from "../utils/sanitizeHtml.js";
+import { BRAND } from "../config/brand.js";
+import { useBrand } from "../hooks/useBrand.js";
 
-const SITE_URL = "https://www.royalmatrimony.org";
+// The canonical domain is a deployment/DNS fact, not something an admin
+// should edit live from a form — it stays on the static env-driven config,
+// unlike the business name/logo/contact info below (see useBrand()).
+const SITE_URL = BRAND.siteUrl;
 
 const imageUrl = (path) => {
   if (!path) return PLACEHOLDER_IMAGE;
@@ -18,6 +23,7 @@ const imageUrl = (path) => {
 
 export default function BlogPost() {
   useStaticSeoOverride();
+  const brand = useBrand();
   const { slug } = useParams();
   const [blog, setBlog] = useState(null);
   const [notFound, setNotFound] = useState(false);
@@ -48,11 +54,11 @@ export default function BlogPost() {
     return (
       <div className="p-6 text-center">
         <Helmet>
-          <title>Post not found — Royal Matrimony Blog</title>
+          <title>Post not found — {brand.name} Blog</title>
           <meta name="robots" content="noindex" />
         </Helmet>
         <p className="text-gray-500">Blog post not found.</p>
-        <Link to="/blog" className="text-pink-500 font-medium mt-2 inline-block">
+        <Link to="/blog" className="text-brand-500 font-medium mt-2 inline-block">
           Back to Blog
         </Link>
       </div>
@@ -72,8 +78,8 @@ export default function BlogPost() {
     image: coverImageUrl,
     datePublished: publishedTime,
     dateModified: blog.updatedAt ? new Date(blog.updatedAt).toISOString() : publishedTime,
-    author: { "@type": "Organization", name: "Royal Matrimony" },
-    publisher: { "@type": "Organization", name: "Royal Matrimony" },
+    author: { "@type": "Organization", name: brand.name },
+    publisher: { "@type": "Organization", name: brand.name },
     mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
     keywords: (blog.tags || []).join(", "),
     inLanguage: "en-IN",
@@ -93,9 +99,9 @@ export default function BlogPost() {
     <div className="min-h-screen bg-gray-50 p-4 md:p-6 pb-20">
       <Helmet>
         <title>
-          {/royal matrimony/i.test(blog.title)
+          {new RegExp(brand.name, "i").test(blog.title)
             ? blog.title
-            : `${blog.title} | Royal Matrimony`}
+            : `${blog.title} | ${brand.name}`}
         </title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
@@ -126,7 +132,7 @@ export default function BlogPost() {
           className="w-full h-64 object-cover"
         />
         <div className="p-6">
-          <Link to="/blog" className="text-sm text-pink-500">
+          <Link to="/blog" className="text-sm text-brand-500">
             &larr; Back to Blog
           </Link>
           <h1 className="text-2xl font-bold mt-2">{blog.title}</h1>
@@ -138,7 +144,7 @@ export default function BlogPost() {
               {blog.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs bg-pink-50 text-pink-500 px-2 py-0.5 rounded"
+                  className="text-xs bg-brand-50 text-brand-500 px-2 py-0.5 rounded"
                 >
                   {tag}
                 </span>

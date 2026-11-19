@@ -144,7 +144,7 @@ export default function Chat() {
               <div
                 className={`px-4 py-2 rounded-xl max-w-xs text-sm shadow ${
                   isMe
-                    ? "bg-pink-500 text-white rounded-br-none"
+                    ? "bg-brand-500 text-white rounded-br-none"
                     : "bg-white text-gray-800 rounded-bl-none"
                 }`}
               >
@@ -174,7 +174,7 @@ export default function Chat() {
             if (e.key === "Enter") sendMessage();
           }}
           placeholder="Type a message..."
-          className="flex-1 border rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-pink-300"
+          className="flex-1 border rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-brand-300"
         />
 
         <button

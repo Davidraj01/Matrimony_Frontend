@@ -332,7 +332,7 @@ export default function Dashboard() {
                     className="relative rounded-xl overflow-hidden"
                   >
                     {/* MATCH BADGE */}
-                    <div className="absolute top-2 left-2 z-20 bg-pink-500 text-white text-xs px-2 py-1 rounded-full shadow">
+                    <div className="absolute top-2 left-2 z-20 bg-brand-500 text-white text-xs px-2 py-1 rounded-full shadow">
                       {score}% Match
                     </div>
 
@@ -413,25 +413,25 @@ export default function Dashboard() {
 
               <ul className="space-y-2 text-sm text-gray-600">
                 <li>
-                  <Link to="/" className="hover:text-pink-500 transition">
+                  <Link to="/" className="hover:text-brand-500 transition">
                     Home
                   </Link>
                 </li>
 
                 <li>
-                  <a href="/matches" className="hover:text-pink-500 transition">
+                  <a href="/matches" className="hover:text-brand-500 transition">
                     Matches
                   </a>
                 </li>
 
                 <li>
-                  <a href="/plans" className="hover:text-pink-500 transition">
+                  <a href="/plans" className="hover:text-brand-500 transition">
                     Plans
                   </a>
                 </li>
 
                 <li>
-                  <a href="/profile" className="hover:text-pink-500 transition">
+                  <a href="/profile" className="hover:text-brand-500 transition">
                     Profile
                   </a>
                 </li>
@@ -446,7 +446,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/about-us"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     About Us
                   </Link>
@@ -455,7 +455,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/contact-us"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     Contact Us
                   </Link>
@@ -464,7 +464,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/refund-policy"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     Refund Policy
                   </Link>
@@ -473,7 +473,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/email-support"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     Email Support
                   </Link>
@@ -482,7 +482,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/help-center"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     Help Center
                   </Link>
@@ -491,7 +491,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/privacy-policy"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     Privacy Policy
                   </Link>
@@ -500,7 +500,7 @@ export default function Dashboard() {
                 <li>
                   <Link
                     to="/terms-conditions"
-                    className="hover:text-pink-500 transition"
+                    className="hover:text-brand-500 transition"
                   >
                     Terms & Conditions
                   </Link>

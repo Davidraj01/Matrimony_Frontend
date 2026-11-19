@@ -66,12 +66,12 @@ const ConfettiCelebration = ({ isVisible = true, onComplete }) => {
         animate={{ scale: 1.5, opacity: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <div className="w-40 h-40 rounded-full bg-gradient-to-r from-pink-400 via-red-400 to-purple-400 blur-3xl" />
+        <div className="w-40 h-40 rounded-full bg-gradient-to-r from-brand-400 via-red-400 to-purple-400 blur-3xl" />
       </motion.div>
 
       {/* Ring pulse animation */}
       <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-pink-400 rounded-full"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-brand-400 rounded-full"
         initial={{ width: 0, height: 0, opacity: 1 }}
         animate={{ width: 300, height: 300, opacity: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -90,7 +90,7 @@ const ConfettiCelebration = ({ isVisible = true, onComplete }) => {
         transition={{ duration: 0.4, delay: 0.2 }}
       >
         <motion.h2
-          className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-red-500 to-purple-500 mb-2"
+          className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-red-500 to-purple-500 mb-2"
           animate={{ scale: [1, 1.1, 1] }}
           transition={{ duration: 0.6 }}
         >

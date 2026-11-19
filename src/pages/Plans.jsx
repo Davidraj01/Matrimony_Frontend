@@ -3,8 +3,10 @@ import { getPlans, getMyPlan } from "../services/planApi";
 import API from "../services/axios";
 import toast from "react-hot-toast";
 import { COLORS } from "../../utils/colors.js";
+import { useBrand } from "../hooks/useBrand.js";
 
 export default function Plans() {
+  const brand = useBrand();
   const [plans, setPlans] = useState([]);
   const [currentPlan, setCurrentPlan] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -100,7 +102,7 @@ export default function Plans() {
 
         order_id: data.id,
 
-        name: "Royal Matrimony",
+        name: brand.name,
 
         description: "Premium Plan",
 
@@ -233,13 +235,13 @@ export default function Plans() {
               key={plan.name}
               className={`rounded-xl p-6 shadow transition relative ${
                 isPremium
-                  ? "border-2 border-pink-500 scale-105 bg-white"
+                  ? "border-2 border-brand-500 scale-105 bg-white"
                   : "bg-white"
               }`}
             >
               {/* TAG */}
               {isPremium && (
-                <span className="absolute top-2 right-2 bg-pink-500 text-white text-xs px-2 py-1 rounded">
+                <span className="absolute top-2 right-2 bg-brand-500 text-white text-xs px-2 py-1 rounded">
                   Popular
                 </span>
               )}

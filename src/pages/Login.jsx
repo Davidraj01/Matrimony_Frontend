@@ -157,7 +157,7 @@ const Login = () => {
                   placeholder="Enter your email"
                   value={form.email}
                   onChange={handleChange}
-                  className="pl-10 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-pink-500 outline-none"
+                  className="pl-10 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-500 outline-none"
                 />
               </div>
             </div>
@@ -178,7 +178,7 @@ const Login = () => {
                   placeholder="Enter your password"
                   value={form.password}
                   onChange={handleChange}
-                  className="pl-10 pr-10 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-pink-500 outline-none"
+                  className="pl-10 pr-10 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-brand-500 outline-none"
                 />
 
                 <button
@@ -194,7 +194,7 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => navigate("/mobileverify?reset=true")}
-                className="text-sm text-pink-600 hover:underline"
+                className="text-sm text-brand-600 hover:underline"
               >
                 Forgot Password?
               </button>
@@ -213,7 +213,7 @@ const Login = () => {
           {/* SIGNUP */}
           <p className="mt-8 text-center text-sm text-gray-600">
             Don't have an account?{" "}
-            <Link to="/register" className="text-pink-600 font-bold">
+            <Link to="/register" className="text-brand-600 font-bold">
               Sign Up
             </Link>
           </p>

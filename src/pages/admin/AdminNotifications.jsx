@@ -73,7 +73,7 @@ export default function AdminNotifications() {
               required
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+              className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <div>
@@ -83,7 +83,7 @@ export default function AdminNotifications() {
               rows={3}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+              className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <div>
@@ -101,7 +101,7 @@ export default function AdminNotifications() {
           <button
             type="submit"
             disabled={sending}
-            className="rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm px-4 py-2 disabled:opacity-60"
+            className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
           >
             {sending ? "Sending…" : "Send"}
           </button>
@@ -116,7 +116,7 @@ export default function AdminNotifications() {
           <button
             onClick={remindExpiring}
             disabled={remindersBusy}
-            className="rounded-lg border border-pink-300 text-pink-600 hover:bg-pink-50 text-sm px-4 py-2 disabled:opacity-60"
+            className="rounded-lg border border-brand-300 text-brand-600 hover:bg-brand-50 text-sm px-4 py-2 disabled:opacity-60"
           >
             {remindersBusy ? "Sending…" : "Send expiry reminders"}
           </button>

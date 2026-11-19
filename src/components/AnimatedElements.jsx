@@ -74,7 +74,7 @@ export const AnimatedCard = ({
     >
       {/* Glow effect on hover */}
       <motion.div
-        className="absolute inset-0 rounded-lg bg-gradient-to-r from-pink-400 to-red-400 opacity-0 blur-xl"
+        className="absolute inset-0 rounded-lg bg-gradient-to-r from-brand-500 to-brand-300 opacity-0 blur-xl"
         whileHover={{
           opacity: 0.2,
         }}
@@ -111,9 +111,9 @@ export const AnimatedButton = ({
     'px-6 py-2 rounded-lg font-semibold transition-all duration-200 relative overflow-hidden';
 
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-pink-500 to-red-500 text-white',
-    secondary: 'bg-gradient-to-r from-purple-500 to-pink-500 text-white',
-    outline: 'border-2 border-pink-500 text-pink-500',
+    primary: 'bg-gradient-to-r from-brand-600 to-brand-400 text-white',
+    secondary: 'bg-gradient-to-r from-purple-500 to-brand-500 text-white',
+    outline: 'border-2 border-brand-500 text-brand-500',
   };
 
   return (
@@ -194,7 +194,7 @@ export const AnimatedInput = ({
         value={value}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        className={`pl-10 w-full border-2 border-gray-300 rounded-lg p-2.5 focus:border-pink-500 outline-none transition-colors ${className}`}
+        className={`pl-10 w-full border-2 border-gray-300 rounded-lg p-2.5 focus:border-brand-500 outline-none transition-colors ${className}`}
         variants={{
           initial: { borderColor: '#d1d5db' },
           focused: { borderColor: '#ec4899' },
@@ -204,7 +204,7 @@ export const AnimatedInput = ({
 
       {/* Bottom accent line */}
       <motion.div
-        className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-pink-400 to-red-400"
+        className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-500 to-brand-300"
         initial={{ scaleX: 0, originX: 0 }}
         animate={{
           scaleX: isFocused ? 1 : 0,

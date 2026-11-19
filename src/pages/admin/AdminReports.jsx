@@ -59,7 +59,7 @@ export default function AdminReports() {
             onClick={() => setStatus(s)}
             className={`text-sm px-3 py-1.5 rounded-lg capitalize ${
               status === s
-                ? "bg-pink-500 text-white"
+                ? "bg-brand-500 text-white"
                 : "bg-white border border-gray-300 text-gray-600"
             }`}
           >
@@ -103,7 +103,7 @@ export default function AdminReports() {
                       setNotes({ ...notes, [r._id]: e.target.value })
                     }
                     placeholder="Note (optional)"
-                    className="flex-1 min-w-[160px] rounded-lg border border-gray-300 text-sm px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-pink-500"
+                    className="flex-1 min-w-[160px] rounded-lg border border-gray-300 text-sm px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <button
                     disabled={busyId === r._id}

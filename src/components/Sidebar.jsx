@@ -1,15 +1,16 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import BrandMark from "./BrandMark.jsx";
 
 export default function Sidebar() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const linkClass =
-    "flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-pink-50";
+    "flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-brand-50";
 
-  const activeClass = "bg-pink-100 text-pink-500 font-medium";
+  const activeClass = "bg-brand-100 text-brand-500 font-medium";
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -116,7 +117,7 @@ export default function Sidebar() {
     <>
       {/* 🔥 MOBILE TOP BAR */}
       <div className="md:hidden fixed top-0 left-0 right-0 bg-white shadow flex items-center justify-between px-4 py-3 z-50">
-        <h2 className="font-bold text-pink-500">❤️Royal Matrimony</h2>
+        <h2 className="font-bold text-brand-500"><BrandMark /></h2>
 
         <button onClick={() => setOpen(true)}>
           <Menu />
@@ -137,7 +138,7 @@ export default function Sidebar() {
         ${open ? "translate-x-0" : "-translate-x-full"} md:hidden`}
       >
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-lg font-bold text-pink-500">❤️Royal Matrimony</h2>
+          <h2 className="text-lg font-bold text-brand-500"><BrandMark /></h2>
 
           <button onClick={() => setOpen(false)}>
             <X />
@@ -149,14 +150,14 @@ export default function Sidebar() {
         </nav>
 
         <div className="mt-auto space-y-3">
-          <div className="bg-pink-50 p-4 rounded-xl text-center">
+          <div className="bg-brand-50 p-4 rounded-xl text-center">
             <p className="text-sm">Go Premium</p>
             <button
               onClick={() => {
                 navigate("/plans");
                 setOpen(false);
               }}
-              className="mt-2 bg-pink-500 text-white px-3 py-1 rounded"
+              className="mt-2 bg-brand-500 text-white px-3 py-1 rounded"
             >
               Upgrade
             </button>
@@ -173,8 +174,8 @@ export default function Sidebar() {
 
       {/* 🔥 DESKTOP SIDEBAR (UNCHANGED) */}
       <div className="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white p-4 border-r shadow-sm z-20">
-        <h2 className="text-xl font-bold text-pink-500 mb-6">
-          ❤️Royal Matrimony
+        <h2 className="text-xl font-bold text-brand-500 mb-6">
+          <BrandMark />
         </h2>
 
         <nav className="flex flex-col gap-2 text-sm">
@@ -182,11 +183,11 @@ export default function Sidebar() {
         </nav>
 
         <div className="mt-auto space-y-3">
-          <div className="bg-pink-50 p-4 rounded-xl text-center">
+          <div className="bg-brand-50 p-4 rounded-xl text-center">
             <p className="text-sm">Go Premium</p>
             <button
               onClick={() => navigate("/plans")}
-              className="mt-2 bg-pink-500 text-white px-3 py-1 rounded"
+              className="mt-2 bg-brand-500 text-white px-3 py-1 rounded"
             >
               Upgrade
             </button>

@@ -102,7 +102,7 @@ export default function AdminUsers() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, email, phone, ID…"
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-pink-500"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
         <select
@@ -125,7 +125,7 @@ export default function AdminUsers() {
         </select>
         <button
           type="submit"
-          className="rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm px-4 py-2"
+          className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2"
         >
           Search
         </button>
@@ -278,7 +278,7 @@ export default function AdminUsers() {
             onChange={(e) => setReason(e.target.value)}
             placeholder="Reason for blocking (optional)"
             rows={3}
-            className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+            className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
           />
         )}
       </ConfirmModal>

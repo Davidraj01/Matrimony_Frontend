@@ -123,12 +123,12 @@ export default function AdminProfiles() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name, location, religion…"
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-pink-500"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
         <button
           type="submit"
-          className="rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-sm px-4 py-2"
+          className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2"
         >
           Search
         </button>
@@ -258,13 +258,13 @@ export default function AdminProfiles() {
                       rows={3}
                       value={form[key]}
                       onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-                      className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+                      className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   ) : (
                     <input
                       value={form[key]}
                       onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-                      className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-pink-500"
+                      className="w-full rounded-lg border border-gray-300 text-sm p-2 outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   )}
                 </div>
@@ -282,7 +282,7 @@ export default function AdminProfiles() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-pink-500 hover:bg-pink-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60"
+                className="rounded-lg bg-brand-500 hover:bg-brand-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60"
               >
                 {saving ? "Saving…" : "Save changes"}
               </button>

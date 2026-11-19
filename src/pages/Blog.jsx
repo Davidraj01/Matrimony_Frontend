@@ -7,6 +7,7 @@ import { getBlogs } from "../services/blogApi";
 import { IMAGE_BASE_URL } from "../services/config";
 import { COLORS } from "../../utils/colors.js";
 import { PLACEHOLDER_IMAGE } from "../../utils/placeholder.js";
+import { useBrand } from "../hooks/useBrand.js";
 
 const imageUrl = (path) => {
   if (!path) return PLACEHOLDER_IMAGE;
@@ -16,6 +17,8 @@ const imageUrl = (path) => {
 
 export default function Blog() {
   useStaticSeoOverride();
+  const brand = useBrand();
+  const BLOG_DESCRIPTION = `Tips, stories, and updates on finding your perfect match — from ${brand.name}'s verified matchmaking platform.`;
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -35,30 +38,21 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-6 pb-20">
       <Helmet>
-        <title>Blog — Royal Matrimony</title>
-        <meta
-          name="description"
-          content="Tips, stories, and updates on finding your perfect match — from Royal Matrimony's verified matchmaking platform."
-        />
-        <link rel="canonical" href="https://www.royalmatrimony.org/blog" />
+        <title>Blog — {brand.name}</title>
+        <meta name="description" content={BLOG_DESCRIPTION} />
+        <link rel="canonical" href={`${brand.siteUrl}/blog`} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Blog — Royal Matrimony" />
-        <meta
-          property="og:description"
-          content="Tips, stories, and updates on finding your perfect match — from Royal Matrimony's verified matchmaking platform."
-        />
-        <meta property="og:url" content="https://www.royalmatrimony.org/blog" />
+        <meta property="og:title" content={`Blog — ${brand.name}`} />
+        <meta property="og:description" content={BLOG_DESCRIPTION} />
+        <meta property="og:url" content={`${brand.siteUrl}/blog`} />
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Blog — Royal Matrimony" />
-        <meta
-          name="twitter:description"
-          content="Tips, stories, and updates on finding your perfect match — from Royal Matrimony's verified matchmaking platform."
-        />
+        <meta name="twitter:title" content={`Blog — ${brand.name}`} />
+        <meta name="twitter:description" content={BLOG_DESCRIPTION} />
       </Helmet>
       <div className={`p-6 rounded-xl text-white bg-gradient-to-r ${COLORS.primary}`}>
         <h2 className="text-xl md:text-2xl font-bold">Blog</h2>
         <p className="text-sm opacity-90 mt-1">
-          Tips, stories and updates from Royal Matrimony
+          Tips, stories and updates from {brand.name}
         </p>
       </div>
 
@@ -89,7 +83,7 @@ export default function Blog() {
                     {blog.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs bg-pink-50 text-pink-500 px-2 py-0.5 rounded"
+                        className="text-xs bg-brand-50 text-brand-500 px-2 py-0.5 rounded"
                       >
                         {tag}
                       </span>

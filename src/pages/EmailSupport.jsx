@@ -1,8 +1,11 @@
+import { useBrand } from "../hooks/useBrand.js";
+
 export default function EmailSupport() {
+  const brand = useBrand();
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow p-6 md:p-10">
-        <h1 className="text-3xl font-bold mb-6 text-pink-600">Email Support</h1>
+        <h1 className="text-3xl font-bold mb-6 text-brand-600">Email Support</h1>
 
         <p className="text-gray-600 leading-7 mb-4">
           Need help with your account, payment, matches, or technical issues?
@@ -12,7 +15,7 @@ export default function EmailSupport() {
         <div className="space-y-4 mt-6">
           <div className="border rounded-xl p-4">
             <h2 className="font-semibold text-lg">Support Email</h2>
-            <p className="text-gray-600 mt-2">info@skiezdigital.com</p>
+            <p className="text-gray-600 mt-2">{brand.supportEmail}</p>
           </div>
 
           <div className="border rounded-xl p-4">

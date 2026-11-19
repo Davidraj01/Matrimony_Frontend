@@ -129,7 +129,7 @@ const FLOAT_ICONS = {
   rose: RoseIcon,
 };
 const FLOAT_COLOR = {
-  flower: "text-pink-500",
+  flower: "text-brand-500",
   heart: "text-red-500",
   sparkle: "text-yellow-400",
   rose: "text-rose-600",
@@ -175,7 +175,7 @@ export default function WeddingBackground({ density = "normal" }) {
       drift: (seeded(i, 19) - 0.5) * 120,
       size: 20 + seeded(i, 23) * 20,
       rotate: 180 + seeded(i, 29) * 360,
-      color: seeded(i, 31) > 0.5 ? "text-pink-400" : "text-rose-400",
+      color: seeded(i, 31) > 0.5 ? "text-brand-400" : "text-rose-400",
     }));
 
     const stars = Array.from({ length: n.stars }, (_, i) => ({
@@ -217,7 +217,7 @@ export default function WeddingBackground({ density = "normal" }) {
       top: 8 + seeded(i, 73) * 72,
       side: i % 2 === 0 ? "left" : "right",
       inset: 4 + seeded(i, 79) * 10,
-      color: ["text-amber-400", "text-pink-500", "text-rose-500", "text-yellow-400"][i % 4],
+      color: ["text-amber-400", "text-brand-500", "text-rose-500", "text-yellow-400"][i % 4],
       delay: i * 0.5,
       repeatDelay: 1.5 + seeded(i, 89) * 1.5,
     }));
@@ -243,7 +243,7 @@ export default function WeddingBackground({ density = "normal" }) {
       <div className="absolute bottom-2 left-2">
         {corners.map((c) => {
           const color =
-            c.kind === 0 ? "text-amber-400" : c.kind === 1 ? "text-pink-400" : "text-rose-500";
+            c.kind === 0 ? "text-amber-400" : c.kind === 1 ? "text-brand-400" : "text-rose-500";
           const Icon = c.kind === 2 ? RoseIcon : FlowerIcon;
           return (
             <div
@@ -330,7 +330,7 @@ export default function WeddingBackground({ density = "normal" }) {
         {garland.map((g) => (
           <div
             key={g.id}
-            className={g.marigold ? "absolute text-amber-400" : "absolute text-pink-400"}
+            className={g.marigold ? "absolute text-amber-400" : "absolute text-brand-400"}
             style={{
               left: `${g.left}%`,
               top: `${g.drop + 14}px`,

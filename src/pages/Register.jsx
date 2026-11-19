@@ -219,7 +219,7 @@ export default function Register() {
             <button
               type="submit"
               disabled={!isValid || loading}
-              className="w-full h-12 bg-pink-500 text-white rounded-xl font-bold disabled:opacity-50"
+              className="w-full h-12 bg-brand-500 text-white rounded-xl font-bold disabled:opacity-50"
             >
               {loading ? "Processing..." : "Sign Up"}
             </button>
@@ -227,7 +227,7 @@ export default function Register() {
 
           <p className="mt-6 text-center text-sm">
             Already have an account?{" "}
-            <Link to="/login" className="text-pink-500 font-bold">
+            <Link to="/login" className="text-brand-500 font-bold">
               Login
             </Link>
           </p>

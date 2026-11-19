@@ -2,7 +2,7 @@ export default function HelpCenter() {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10">
       <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow p-6 md:p-10">
-        <h1 className="text-3xl font-bold mb-8 text-pink-600">Help Center</h1>
+        <h1 className="text-3xl font-bold mb-8 text-brand-600">Help Center</h1>
 
         <div className="space-y-6">
           <div className="border rounded-xl p-5">

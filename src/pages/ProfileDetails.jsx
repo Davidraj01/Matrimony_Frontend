@@ -82,7 +82,7 @@ export default function ProfileDetails() {
 
             {/* MATCH */}
 
-            <p className="text-pink-500 font-semibold mt-2">
+            <p className="text-brand-500 font-semibold mt-2">
               {matchPercent}% Match 💖
             </p>
           </div>
@@ -196,7 +196,7 @@ export default function ProfileDetails() {
         </div>
 
         {/* CONTACT */}
-        <div className="mt-6 bg-pink-50 p-4 rounded-lg flex justify-between items-center">
+        <div className="mt-6 bg-brand-50 p-4 rounded-lg flex justify-between items-center">
           <div>
             <h3 className="font-semibold">Contact</h3>
             <p className="text-sm">
@@ -207,7 +207,7 @@ export default function ProfileDetails() {
             {userPlan !== "premium" && (
               <button
                 onClick={() => navigate("/plans")}
-                className="bg-pink-500 text-white px-4 py-2 rounded-lg"
+                className="bg-brand-500 text-white px-4 py-2 rounded-lg"
               >
                 Upgrade 💎
               </button>
