@@ -7,5 +7,5 @@ import defaultLogo from "../assets/logo.png";
 export default function BrandMark({ className = "" }) {
   const brand = useBrand();
   const src = brand.logoUrl || defaultLogo;
-  return <img src={src} alt={brand.name} className={`h-10 w-auto ${className}`} />;
+  return <img src={src} alt={brand.name} className={`h-12 w-auto ${className}`} />;
 }

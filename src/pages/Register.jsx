@@ -12,13 +12,13 @@ import {
   Calendar,
   Eye,
   EyeOff,
-  Heart,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import loginimg from "../assets/login-img-opt.jpg";
 import WeddingBackground from "../components/WeddingBackground";
 import CoupleFrames from "../components/CoupleFrames";
 import CoupleBackdrop from "../components/CoupleBackdrop";
+import BrandMark from "../components/BrandMark.jsx";
 import garlandCouple from "../assets/garland-couple.jpg";
 
 export default function Register() {
@@ -68,20 +68,15 @@ export default function Register() {
         className="w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl overflow-hidden flex flex-col md:flex-row relative z-10"
       >
         {/* LEFT */}
-        <div className="hidden md:flex md:w-[45%] bg-[#701a28] text-white p-12 flex-col justify-between">
+        <div className="hidden md:flex md:w-[45%] bg-brand-700 text-white p-12 flex-col justify-between">
           <div>
-            <div className="flex items-center gap-3 mb-16">
-              <div className="flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-yellow-500 shadow-lg shadow-yellow-900/30 ring-2 ring-yellow-200/40">
-                <Heart className="text-[#701a28] fill-[#701a28]" size={19} />
+            <div className="mb-16">
+              <div className="inline-block bg-white/95 rounded-xl px-4 py-2 shadow-lg">
+                <BrandMark className="h-10" />
               </div>
-              <div>
-                <h2 className="text-2xl font-serif font-bold tracking-wide leading-none">
-                  Royal <span className="text-yellow-400">Matrimony</span>
-                </h2>
-                <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-white/50">
-                  Verified &amp; trusted matches
-                </p>
-              </div>
+              <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.25em] text-white/50">
+                Verified &amp; trusted matches
+              </p>
             </div>
 
             <h1 className="text-4xl font-serif leading-tight">
@@ -94,6 +89,9 @@ export default function Register() {
 
         {/* RIGHT */}
         <div className="w-full md:w-[55%] p-8 md:p-14">
+          <div className="mb-6 flex justify-center md:hidden">
+            <BrandMark className="h-12" />
+          </div>
           <h2 className="text-2xl font-bold mb-6">Create Account</h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

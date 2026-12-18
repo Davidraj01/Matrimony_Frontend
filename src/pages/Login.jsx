@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { loginUser } from "../services/authApi";
 import { useNavigate, Link } from "react-router-dom";
-import { Mail, Lock, Eye, EyeOff, Heart } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import WeddingBackground from "../components/WeddingBackground";
 import CoupleFrames from "../components/CoupleFrames";
 import CoupleBackdrop from "../components/CoupleBackdrop";
+import BrandMark from "../components/BrandMark.jsx";
 import garlandCouple from "../assets/garland-couple.jpg";
 
 
@@ -84,21 +85,14 @@ const Login = () => {
       
       <div className="flex flex-col md:flex-row w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl relative z-10">
         {/* LEFT SIDE */}
-        <div className="hidden md:flex md:w-1/2 bg-[#701a28] text-white p-12 flex-col justify-between">
+        <div className="hidden md:flex md:w-1/2 bg-brand-700 text-white p-12 flex-col justify-between">
           <div>
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-yellow-500 shadow-lg shadow-yellow-900/30 ring-2 ring-yellow-200/40">
-                <Heart className="text-[#701a28] fill-[#701a28]" size={19} />
-              </div>
-              <div>
-                <h1 className="text-2xl font-serif font-bold tracking-wide leading-none">
-                  Royal <span className="text-yellow-400">Matrimony</span>
-                </h1>
-                <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-white/50">
-                  Verified &amp; trusted matches
-                </p>
-              </div>
+            <div className="inline-block bg-white/95 rounded-xl px-4 py-2 shadow-lg">
+              <BrandMark className="h-10" />
             </div>
+            <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.25em] text-white/50">
+              Verified &amp; trusted matches
+            </p>
 
             <div className="mt-20">
               <h2 className="text-4xl font-serif leading-tight">
@@ -132,6 +126,9 @@ const Login = () => {
 
         {/* RIGHT SIDE */}
         <div className="w-full md:w-1/2 p-8 md:p-12">
+          <div className="mb-6 flex justify-center md:hidden">
+            <BrandMark className="h-12" />
+          </div>
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-gray-800">Welcome Back</h2>
 
@@ -204,7 +201,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#e94e77] hover:bg-[#d43d66] text-white font-semibold py-3 rounded-lg transition-all shadow-md active:scale-[0.98]"
+              className="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 rounded-lg transition-all shadow-md active:scale-[0.98]"
             >
               {loading ? "Authenticating..." : "Login"}
             </button>
