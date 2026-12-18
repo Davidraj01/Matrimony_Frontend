@@ -81,7 +81,7 @@ export default function Register() {
 
             <h1 className="text-4xl font-serif leading-tight">
               Start Your Journey <br />
-              <span className="text-yellow-400">to Forever</span>
+              <span className="text-gold-400">to Forever</span>
             </h1>
             <img src={loginimg} alt="matrimony illustration image" />
           </div>

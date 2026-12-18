@@ -205,7 +205,7 @@ export default function Plans() {
             >
               {/* TAG */}
               {isPremium && (
-                <span className="absolute top-2 right-2 bg-brand-500 text-white text-xs px-2 py-1 rounded">
+                <span className="absolute top-2 right-2 bg-gold-500 text-white text-xs px-2 py-1 rounded">
                   Popular
                 </span>
               )}

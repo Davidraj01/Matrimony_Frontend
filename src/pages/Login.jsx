@@ -97,7 +97,7 @@ const Login = () => {
             <div className="mt-20">
               <h2 className="text-4xl font-serif leading-tight">
                 Find Your Perfect <br />
-                <span className="text-yellow-400">Life Partner</span>
+                <span className="text-gold-400">Life Partner</span>
               </h2>
 
               <p className="mt-4 text-gray-300">
