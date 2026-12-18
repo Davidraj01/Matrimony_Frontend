@@ -28,6 +28,15 @@ const DEFAULT_STATE = {
       "Royal Matrimony helps you find your perfect life partner with verified profiles, secure matchmaking, and a trusted, privacy-first experience.",
     metaKeywords: "matrimony, matrimonial site, marriage bureau, find bride, find groom",
     gaId: "",
+    gtmId: "",
+    fbPixelId: "",
+    clarityId: "",
+    ogImage: "",
+    twitterHandle: "",
+    googleSiteVerification: "WRxNQpcFRHDgbFu6bg3VvZXlci5jZ5Qcehb7UrM9NAk",
+    bingSiteVerification: "",
+    facebookDomainVerification: "",
+    pinterestVerification: "",
   },
   theme: { headingFont: "", bodyFont: "" },
 };
@@ -70,6 +79,57 @@ function loadGoogleAnalytics(gaId) {
   gtag("config", gaId);
 }
 
+function loadGoogleTagManager(gtmId) {
+  if (!gtmId || window.__loadedGtmId === gtmId) return;
+  window.__loadedGtmId = gtmId;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+  document.head.appendChild(script);
+}
+
+function loadFacebookPixel(pixelId) {
+  if (!pixelId || window.__loadedFbPixel === pixelId) return;
+  window.__loadedFbPixel = pixelId;
+  !(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = "2.0";
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = true;
+    t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  window.fbq("init", pixelId);
+  window.fbq("track", "PageView");
+}
+
+function loadMicrosoftClarity(clarityId) {
+  if (!clarityId || window.__loadedClarity === clarityId) return;
+  window.__loadedClarity = clarityId;
+  (function (c, l, a, r, i, t, y) {
+    c[a] =
+      c[a] ||
+      function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", clarityId);
+}
+
 export function BrandProvider({ children }) {
   const [brand, setBrand] = useState(DEFAULT_STATE);
 
@@ -109,6 +169,16 @@ export function BrandProvider({ children }) {
             metaDescription: seo.metaDescription || DEFAULT_STATE.seo.metaDescription,
             metaKeywords: seo.metaKeywords || DEFAULT_STATE.seo.metaKeywords,
             gaId: seo.gaId || "",
+            gtmId: seo.gtmId || "",
+            fbPixelId: seo.fbPixelId || "",
+            clarityId: seo.clarityId || "",
+            ogImage: seo.ogImage ? `${IMAGE_BASE_URL}${seo.ogImage}` : "",
+            twitterHandle: seo.twitterHandle || "",
+            googleSiteVerification:
+              seo.googleSiteVerification ?? DEFAULT_STATE.seo.googleSiteVerification,
+            bingSiteVerification: seo.bingSiteVerification || "",
+            facebookDomainVerification: seo.facebookDomainVerification || "",
+            pinterestVerification: seo.pinterestVerification || "",
           },
           theme: {
             headingFont: theme.headingFont || "",
@@ -119,6 +189,9 @@ export function BrandProvider({ children }) {
         if (b.primaryColor) applyShades("brand", generateShades(b.primaryColor));
         if (b.goldColor) applyShades("gold", generateShades(b.goldColor));
         loadGoogleAnalytics(seo.gaId);
+        loadGoogleTagManager(seo.gtmId);
+        loadFacebookPixel(seo.fbPixelId);
+        loadMicrosoftClarity(seo.clarityId);
         loadGoogleFont(theme.headingFont, "--font-heading");
         loadGoogleFont(theme.bodyFont, "--font-body");
       } catch {
@@ -141,9 +214,26 @@ export function BrandProvider({ children }) {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={brand.seo.metaTitle} />
         <meta property="og:description" content={brand.seo.metaDescription} />
-        <meta name="twitter:card" content="summary" />
+        {brand.seo.ogImage && <meta property="og:image" content={brand.seo.ogImage} />}
+        <meta name="twitter:card" content={brand.seo.ogImage ? "summary_large_image" : "summary"} />
         <meta name="twitter:title" content={brand.seo.metaTitle} />
         <meta name="twitter:description" content={brand.seo.metaDescription} />
+        {brand.seo.ogImage && <meta name="twitter:image" content={brand.seo.ogImage} />}
+        {brand.seo.twitterHandle && <meta name="twitter:site" content={brand.seo.twitterHandle} />}
+
+        {/* Search engine / platform ownership verification — each optional */}
+        {brand.seo.googleSiteVerification && (
+          <meta name="google-site-verification" content={brand.seo.googleSiteVerification} />
+        )}
+        {brand.seo.bingSiteVerification && (
+          <meta name="msvalidate.01" content={brand.seo.bingSiteVerification} />
+        )}
+        {brand.seo.facebookDomainVerification && (
+          <meta name="facebook-domain-verification" content={brand.seo.facebookDomainVerification} />
+        )}
+        {brand.seo.pinterestVerification && (
+          <meta name="p:domain_verify" content={brand.seo.pinterestVerification} />
+        )}
       </Helmet>
       {children}
     </BrandCtx.Provider>

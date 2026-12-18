@@ -5,6 +5,10 @@
       "destination": "https://api.royalmatrimony.org/api/sitemap.xml"
     },
     {
+      "source": "/robots.txt",
+      "destination": "https://api.royalmatrimony.org/api/robots.txt"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

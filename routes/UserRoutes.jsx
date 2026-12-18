@@ -44,6 +44,7 @@ const AdminStories = lazy(() => import("../src/pages/admin/AdminStories.jsx"));
 const AdminBlogs = lazy(() => import("../src/pages/admin/AdminBlogs.jsx"));
 const AdminNotifications = lazy(() => import("../src/pages/admin/AdminNotifications.jsx"));
 const AdminSettings = lazy(() => import("../src/pages/admin/AdminSettings.jsx"));
+const AdminSeo = lazy(() => import("../src/pages/admin/AdminSeo.jsx"));
 
 function PageFallback() {
   return (
@@ -114,6 +115,7 @@ export default function UserRoutes() {
             <Route path="blogs" element={<AdminBlogs />} />
             <Route path="notifications" element={<AdminNotifications />} />
             <Route path="settings" element={<AdminSettings />} />
+            <Route path="seo" element={<AdminSeo />} />
           </Route>
         </Route>
       </Routes>

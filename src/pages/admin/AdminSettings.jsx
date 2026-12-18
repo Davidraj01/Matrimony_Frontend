@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { getSettings, updateSettings, updateMyAccount, fileUrl } from "../../services/adminApi";
 import { HEADING_FONTS, BODY_FONTS } from "../../utils/fonts.js";
@@ -14,13 +15,6 @@ const emptyBranding = {
   supportPhone: "",
   address: "",
   workingHours: "",
-};
-
-const emptySeo = {
-  metaTitle: "",
-  metaDescription: "",
-  metaKeywords: "",
-  gaId: "",
 };
 
 const emptyTheme = { headingFont: "", bodyFont: "" };
@@ -89,9 +83,6 @@ export default function AdminSettings() {
   const [logoFile, setLogoFile] = useState(null);
   const [savingBranding, setSavingBranding] = useState(false);
 
-  const [seo, setSeo] = useState(emptySeo);
-  const [savingSeo, setSavingSeo] = useState(false);
-
   const [theme, setTheme] = useState(emptyTheme);
   const [savingTheme, setSavingTheme] = useState(false);
 
@@ -115,7 +106,6 @@ export default function AdminSettings() {
       .then((data) => {
         setSettings(data);
         if (data.branding) setBranding({ ...emptyBranding, ...data.branding });
-        if (data.seo) setSeo({ ...emptySeo, ...data.seo });
         if (data.theme) setTheme({ ...emptyTheme, ...data.theme });
         if (data.payment) setPayment(flattenPayment(data.payment));
         if (data.sms) setSms(flattenSms(data.sms));
@@ -156,23 +146,6 @@ export default function AdminSettings() {
       toast.error(err.message || "Failed to update branding");
     } finally {
       setSavingBranding(false);
-    }
-  };
-
-  const saveSeo = async (e) => {
-    e.preventDefault();
-    setSavingSeo(true);
-    try {
-      const fd = new FormData();
-      Object.entries(seo).forEach(([key, value]) => fd.append(key, value));
-      const updated = await updateSettings(fd);
-      setSettings(updated);
-      setSeo({ ...emptySeo, ...updated.seo });
-      toast.success("SEO settings updated");
-    } catch (err) {
-      toast.error(err.message || "Failed to update SEO settings");
-    } finally {
-      setSavingSeo(false);
     }
   };
 
@@ -740,62 +713,21 @@ export default function AdminSettings() {
         </button>
       </form>
 
-      <form onSubmit={saveSeo} className="rounded-xl bg-white border border-gray-200 p-4 space-y-3">
+      <div className="rounded-xl bg-white border border-gray-200 p-4 flex items-center justify-between">
         <div>
           <h2 className="text-sm font-medium text-gray-700">SEO</h2>
           <p className="text-xs text-gray-500">
-            Default title/description for pages that don't set their own (blog posts always
-            override these with their own content).
+            Meta tags, analytics/tracking pixels, social previews, verification codes, and
+            robots.txt now live on their own page.
           </p>
         </div>
-
-        <div>
-          <label className={labelClass}>Default page title</label>
-          <input
-            value={seo.metaTitle}
-            onChange={(e) => setSeo({ ...seo, metaTitle: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>Default meta description</label>
-          <textarea
-            rows={2}
-            value={seo.metaDescription}
-            onChange={(e) => setSeo({ ...seo, metaDescription: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>Meta keywords (comma-separated)</label>
-          <textarea
-            rows={2}
-            value={seo.metaKeywords}
-            onChange={(e) => setSeo({ ...seo, metaKeywords: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-        <div>
-          <label className={labelClass}>Google Analytics measurement ID</label>
-          <input
-            value={seo.gaId}
-            onChange={(e) => setSeo({ ...seo, gaId: e.target.value })}
-            placeholder="G-XXXXXXXXXX"
-            className={inputClass}
-          />
-          <p className="mt-1 text-xs text-gray-400">
-            Leave blank to disable analytics tracking entirely.
-          </p>
-        </div>
-
-        <button
-          type="submit"
-          disabled={savingSeo}
-          className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
+        <Link
+          to="/admin/seo"
+          className="shrink-0 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2"
         >
-          {savingSeo ? "Saving…" : "Save SEO settings"}
-        </button>
-      </form>
+          Open SEO settings
+        </Link>
+      </div>
 
       <form
         onSubmit={saveAccount}

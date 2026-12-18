@@ -12,6 +12,7 @@ import {
   Heart,
   Newspaper,
   Bell,
+  Search,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -27,6 +28,7 @@ const LINKS = [
   { to: "/admin/stories", label: "Success stories", icon: Heart },
   { to: "/admin/blogs", label: "Blogs", icon: Newspaper },
   { to: "/admin/notifications", label: "Notifications", icon: Bell },
+  { to: "/admin/seo", label: "SEO", icon: Search },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
