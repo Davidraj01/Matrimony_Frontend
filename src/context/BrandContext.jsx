@@ -4,6 +4,14 @@ import { BRAND as STATIC_BRAND } from "../config/brand.js";
 import { API_BASE_URL, IMAGE_BASE_URL } from "../services/config.js";
 import { generateShades, applyShades } from "../utils/colorShades.js";
 import { googleFontsHref } from "../utils/fonts.js";
+import defaultLogo from "../assets/logo.png";
+
+// Vite resolves this to a hashed path under the built app's own origin
+// (e.g. /assets/logo-abc123.png) — join with siteUrl so brand.logoUrl is
+// always a real, absolute, publicly-fetchable URL, whether or not an admin
+// has uploaded their own logo. Organization structured data (below) and
+// anything else that needs a logo URL for crawlers depends on that.
+const DEFAULT_LOGO_URL = `${STATIC_BRAND.siteUrl.replace(/\/+$/, "")}${defaultLogo}`;
 
 // What the app renders until the DB fetch below resolves, and what it
 // falls back to if that fetch fails — src/config/brand.js's env-var
@@ -13,7 +21,7 @@ const DEFAULT_STATE = {
   name: STATIC_BRAND.name,
   tagline: STATIC_BRAND.tagline,
   icon: STATIC_BRAND.icon,
-  logoUrl: "",
+  logoUrl: DEFAULT_LOGO_URL,
   primaryColor: "#9b1c2c",
   goldColor: "#c9a227",
   supportEmail: STATIC_BRAND.supportEmail,
@@ -155,7 +163,7 @@ export function BrandProvider({ children }) {
           name: b.name || DEFAULT_STATE.name,
           tagline: b.tagline || DEFAULT_STATE.tagline,
           icon: b.icon || DEFAULT_STATE.icon,
-          logoUrl: b.logo ? `${IMAGE_BASE_URL}${b.logo}` : "",
+          logoUrl: b.logo ? `${IMAGE_BASE_URL}${b.logo}` : DEFAULT_LOGO_URL,
           primaryColor: b.primaryColor || DEFAULT_STATE.primaryColor,
           goldColor: b.goldColor || DEFAULT_STATE.goldColor,
           supportEmail: b.supportEmail || DEFAULT_STATE.supportEmail,
@@ -200,6 +208,21 @@ export function BrandProvider({ children }) {
     })();
   }, []);
 
+  // Falls back to the logo when no dedicated share image is set, so a link
+  // to the site always previews with *something* branded instead of a
+  // blank card — same reasoning as DEFAULT_LOGO_URL always being populated.
+  const shareImage = brand.seo.ogImage || brand.logoUrl;
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: brand.name,
+    url: brand.siteUrl,
+    logo: brand.logoUrl,
+    ...(brand.supportEmail && { email: brand.supportEmail }),
+    ...(brand.supportPhone && { telephone: brand.supportPhone }),
+  };
+
   return (
     <BrandCtx.Provider value={brand}>
       {/* Site-wide SEO defaults, set by the admin's Settings > SEO form.
@@ -214,11 +237,11 @@ export function BrandProvider({ children }) {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={brand.seo.metaTitle} />
         <meta property="og:description" content={brand.seo.metaDescription} />
-        {brand.seo.ogImage && <meta property="og:image" content={brand.seo.ogImage} />}
+        <meta property="og:image" content={shareImage} />
         <meta name="twitter:card" content={brand.seo.ogImage ? "summary_large_image" : "summary"} />
         <meta name="twitter:title" content={brand.seo.metaTitle} />
         <meta name="twitter:description" content={brand.seo.metaDescription} />
-        {brand.seo.ogImage && <meta name="twitter:image" content={brand.seo.ogImage} />}
+        <meta name="twitter:image" content={shareImage} />
         {brand.seo.twitterHandle && <meta name="twitter:site" content={brand.seo.twitterHandle} />}
 
         {/* Search engine / platform ownership verification — each optional */}
@@ -234,6 +257,10 @@ export function BrandProvider({ children }) {
         {brand.seo.pinterestVerification && (
           <meta name="p:domain_verify" content={brand.seo.pinterestVerification} />
         )}
+
+        {/* Organization + logo — what Google uses to show this site's logo
+            in the Knowledge Panel / rich results for brand-name searches. */}
+        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>
       {children}
     </BrandCtx.Provider>
