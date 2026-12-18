@@ -15,6 +15,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import PushToggle from "../PushToggle.jsx";
 
 const LINKS = [
   { to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard },
@@ -93,13 +94,16 @@ export default function AdminSidebar() {
         <nav className="flex flex-col gap-1 overflow-y-auto">
           <MenuLinks />
         </nav>
-        <button
-          onClick={handleLogout}
-          className="mt-auto flex items-center gap-3 px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white"
-        >
-          <LogOut size={17} />
-          Logout
-        </button>
+        <div className="mt-auto space-y-1">
+          <PushToggle variant="dark" />
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white w-full"
+          >
+            <LogOut size={17} />
+            Logout
+          </button>
+        </div>
       </div>
 
       {/* DESKTOP SIDEBAR */}
@@ -108,13 +112,16 @@ export default function AdminSidebar() {
         <nav className="flex flex-col gap-1 overflow-y-auto">
           <MenuLinks />
         </nav>
-        <button
-          onClick={handleLogout}
-          className="mt-auto flex items-center gap-3 px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white"
-        >
-          <LogOut size={17} />
-          Logout
-        </button>
+        <div className="mt-auto space-y-1">
+          <PushToggle variant="dark" />
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-4 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white w-full"
+          >
+            <LogOut size={17} />
+            Logout
+          </button>
+        </div>
       </div>
     </>
   );

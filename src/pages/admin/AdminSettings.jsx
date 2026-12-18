@@ -22,6 +22,62 @@ const emptySeo = {
   gaId: "",
 };
 
+const emptyPayment = {
+  razorpayEnabled: true,
+  razorpayKeyId: "",
+  razorpayKeySecret: "",
+  qrEnabled: false,
+  qrInstructions: "",
+  bankEnabled: false,
+  bankAccountName: "",
+  bankAccountNumber: "",
+  bankIfsc: "",
+  bankName: "",
+  bankInstructions: "",
+};
+
+const flattenPayment = (p) =>
+  p
+    ? {
+        razorpayEnabled: p.razorpay?.enabled ?? true,
+        razorpayKeyId: p.razorpay?.keyId || "",
+        razorpayKeySecret: p.razorpay?.keySecret || "",
+        qrEnabled: p.qr?.enabled ?? false,
+        qrInstructions: p.qr?.instructions || "",
+        bankEnabled: p.bank?.enabled ?? false,
+        bankAccountName: p.bank?.accountName || "",
+        bankAccountNumber: p.bank?.accountNumber || "",
+        bankIfsc: p.bank?.ifsc || "",
+        bankName: p.bank?.bankName || "",
+        bankInstructions: p.bank?.instructions || "",
+      }
+    : emptyPayment;
+
+const emptySms = {
+  smsProvider: "fast2sms",
+  fast2smsApiKey: "",
+  twilioAccountSid: "",
+  twilioAuthToken: "",
+  twilioFromNumber: "",
+  msg91AuthKey: "",
+  msg91SenderId: "",
+  msg91TemplateId: "",
+};
+
+const flattenSms = (s) =>
+  s
+    ? {
+        smsProvider: s.provider || "fast2sms",
+        fast2smsApiKey: s.fast2sms?.apiKey || "",
+        twilioAccountSid: s.twilio?.accountSid || "",
+        twilioAuthToken: s.twilio?.authToken || "",
+        twilioFromNumber: s.twilio?.fromNumber || "",
+        msg91AuthKey: s.msg91?.authKey || "",
+        msg91SenderId: s.msg91?.senderId || "",
+        msg91TemplateId: s.msg91?.templateId || "",
+      }
+    : emptySms;
+
 export default function AdminSettings() {
   const [settings, setSettings] = useState(null);
   const [toggling, setToggling] = useState(false);
@@ -32,6 +88,13 @@ export default function AdminSettings() {
 
   const [seo, setSeo] = useState(emptySeo);
   const [savingSeo, setSavingSeo] = useState(false);
+
+  const [payment, setPayment] = useState(emptyPayment);
+  const [qrFile, setQrFile] = useState(null);
+  const [savingPayment, setSavingPayment] = useState(false);
+
+  const [sms, setSms] = useState(emptySms);
+  const [savingSms, setSavingSms] = useState(false);
 
   const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
   const [account, setAccount] = useState({
@@ -47,6 +110,8 @@ export default function AdminSettings() {
         setSettings(data);
         if (data.branding) setBranding({ ...emptyBranding, ...data.branding });
         if (data.seo) setSeo({ ...emptySeo, ...data.seo });
+        if (data.payment) setPayment(flattenPayment(data.payment));
+        if (data.sms) setSms(flattenSms(data.sms));
       })
       .catch((err) => toast.error(err.message || "Failed to load settings"));
   }, []);
@@ -101,6 +166,42 @@ export default function AdminSettings() {
       toast.error(err.message || "Failed to update SEO settings");
     } finally {
       setSavingSeo(false);
+    }
+  };
+
+  const savePayment = async (e) => {
+    e.preventDefault();
+    setSavingPayment(true);
+    try {
+      const fd = new FormData();
+      Object.entries(payment).forEach(([key, value]) => fd.append(key, value));
+      if (qrFile) fd.append("qrImage", qrFile);
+      const updated = await updateSettings(fd);
+      setSettings(updated);
+      setPayment(flattenPayment(updated.payment));
+      setQrFile(null);
+      toast.success("Payment methods updated");
+    } catch (err) {
+      toast.error(err.message || "Failed to update payment methods");
+    } finally {
+      setSavingPayment(false);
+    }
+  };
+
+  const saveSms = async (e) => {
+    e.preventDefault();
+    setSavingSms(true);
+    try {
+      const fd = new FormData();
+      Object.entries(sms).forEach(([key, value]) => fd.append(key, value));
+      const updated = await updateSettings(fd);
+      setSettings(updated);
+      setSms(flattenSms(updated.sms));
+      toast.success("SMS/OTP settings updated");
+    } catch (err) {
+      toast.error(err.message || "Failed to update SMS settings");
+    } finally {
+      setSavingSms(false);
     }
   };
 
@@ -301,6 +402,269 @@ export default function AdminSettings() {
           className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
         >
           {savingBranding ? "Saving…" : "Save branding"}
+        </button>
+      </form>
+
+      <form
+        onSubmit={savePayment}
+        className="rounded-xl bg-white border border-gray-200 p-4 space-y-5"
+      >
+        <div>
+          <h2 className="text-sm font-medium text-gray-700">Payment methods</h2>
+          <p className="text-xs text-gray-500">
+            Set up how members pay for premium. Changes apply immediately — no redeploy.
+          </p>
+        </div>
+
+        {/* RAZORPAY */}
+        <div className="space-y-3 border-t border-gray-100 pt-4">
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-800">
+            <input
+              type="checkbox"
+              checked={payment.razorpayEnabled}
+              onChange={(e) => setPayment({ ...payment, razorpayEnabled: e.target.checked })}
+              className="rounded border-gray-300 text-brand-500 focus:ring-brand-500"
+            />
+            Razorpay (instant, card/UPI/netbanking)
+          </label>
+          {payment.razorpayEnabled && (
+            <div className="grid sm:grid-cols-2 gap-3 pl-6">
+              <div>
+                <label className={labelClass}>Key ID</label>
+                <input
+                  value={payment.razorpayKeyId}
+                  onChange={(e) => setPayment({ ...payment, razorpayKeyId: e.target.value })}
+                  placeholder="rzp_live_..."
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Key secret</label>
+                <input
+                  type="password"
+                  value={payment.razorpayKeySecret}
+                  onChange={(e) => setPayment({ ...payment, razorpayKeySecret: e.target.value })}
+                  placeholder="Leave blank to keep the current one"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* QR CODE */}
+        <div className="space-y-3 border-t border-gray-100 pt-4">
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-800">
+            <input
+              type="checkbox"
+              checked={payment.qrEnabled}
+              onChange={(e) => setPayment({ ...payment, qrEnabled: e.target.checked })}
+              className="rounded border-gray-300 text-brand-500 focus:ring-brand-500"
+            />
+            QR code (member scans, submits a reference for you to verify)
+          </label>
+          {payment.qrEnabled && (
+            <div className="pl-6 space-y-3">
+              <div className="flex items-center gap-3">
+                {settings?.payment?.qr?.image && (
+                  <img
+                    src={fileUrl(settings.payment.qr.image)}
+                    alt="Current QR code"
+                    className="h-16 w-16 rounded object-contain border border-gray-200"
+                  />
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setQrFile(e.target.files[0])}
+                  className="text-sm"
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Instructions shown to the member</label>
+                <textarea
+                  rows={2}
+                  value={payment.qrInstructions}
+                  onChange={(e) => setPayment({ ...payment, qrInstructions: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* BANK TRANSFER */}
+        <div className="space-y-3 border-t border-gray-100 pt-4">
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-800">
+            <input
+              type="checkbox"
+              checked={payment.bankEnabled}
+              onChange={(e) => setPayment({ ...payment, bankEnabled: e.target.checked })}
+              className="rounded border-gray-300 text-brand-500 focus:ring-brand-500"
+            />
+            Bank transfer (member submits a transaction reference for you to verify)
+          </label>
+          {payment.bankEnabled && (
+            <div className="pl-6 space-y-3">
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className={labelClass}>Account holder name</label>
+                  <input
+                    value={payment.bankAccountName}
+                    onChange={(e) => setPayment({ ...payment, bankAccountName: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Bank name</label>
+                  <input
+                    value={payment.bankName}
+                    onChange={(e) => setPayment({ ...payment, bankName: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Account number</label>
+                  <input
+                    value={payment.bankAccountNumber}
+                    onChange={(e) => setPayment({ ...payment, bankAccountNumber: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>IFSC code</label>
+                  <input
+                    value={payment.bankIfsc}
+                    onChange={(e) => setPayment({ ...payment, bankIfsc: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+              <div>
+                <label className={labelClass}>Instructions shown to the member</label>
+                <textarea
+                  rows={2}
+                  value={payment.bankInstructions}
+                  onChange={(e) => setPayment({ ...payment, bankInstructions: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={savingPayment}
+          className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
+        >
+          {savingPayment ? "Saving…" : "Save payment methods"}
+        </button>
+      </form>
+
+      <form onSubmit={saveSms} className="rounded-xl bg-white border border-gray-200 p-4 space-y-3">
+        <div>
+          <h2 className="text-sm font-medium text-gray-700">SMS / OTP provider</h2>
+          <p className="text-xs text-gray-500">
+            Who sends the OTP texts for registration and password reset. Pick whichever gateway
+            you already have an account with.
+          </p>
+        </div>
+
+        <div>
+          <label className={labelClass}>Provider</label>
+          <select
+            value={sms.smsProvider}
+            onChange={(e) => setSms({ ...sms, smsProvider: e.target.value })}
+            className={inputClass}
+          >
+            <option value="fast2sms">Fast2SMS</option>
+            <option value="twilio">Twilio</option>
+            <option value="msg91">MSG91</option>
+          </select>
+        </div>
+
+        {sms.smsProvider === "fast2sms" && (
+          <div>
+            <label className={labelClass}>Fast2SMS API key</label>
+            <input
+              type="password"
+              value={sms.fast2smsApiKey}
+              onChange={(e) => setSms({ ...sms, fast2smsApiKey: e.target.value })}
+              placeholder="Leave blank to keep the current one"
+              className={inputClass}
+            />
+          </div>
+        )}
+
+        {sms.smsProvider === "twilio" && (
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label className={labelClass}>Account SID</label>
+              <input
+                value={sms.twilioAccountSid}
+                onChange={(e) => setSms({ ...sms, twilioAccountSid: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Auth token</label>
+              <input
+                type="password"
+                value={sms.twilioAuthToken}
+                onChange={(e) => setSms({ ...sms, twilioAuthToken: e.target.value })}
+                placeholder="Leave blank to keep the current one"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>From number (E.164, e.g. +1415...)</label>
+              <input
+                value={sms.twilioFromNumber}
+                onChange={(e) => setSms({ ...sms, twilioFromNumber: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+          </div>
+        )}
+
+        {sms.smsProvider === "msg91" && (
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label className={labelClass}>Auth key</label>
+              <input
+                type="password"
+                value={sms.msg91AuthKey}
+                onChange={(e) => setSms({ ...sms, msg91AuthKey: e.target.value })}
+                placeholder="Leave blank to keep the current one"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Sender ID</label>
+              <input
+                value={sms.msg91SenderId}
+                onChange={(e) => setSms({ ...sms, msg91SenderId: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>DLT template ID</label>
+              <input
+                value={sms.msg91TemplateId}
+                onChange={(e) => setSms({ ...sms, msg91TemplateId: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={savingSms}
+          className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
+        >
+          {savingSms ? "Saving…" : "Save SMS settings"}
         </button>
       </form>
 

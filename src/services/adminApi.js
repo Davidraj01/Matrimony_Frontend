@@ -40,6 +40,10 @@ export const getBilling = (params) =>
   unwrap(API.get("/admin/billing", { params }));
 export const refundBilling = (id) =>
   unwrap(API.post(`/admin/billing/${id}/refund`));
+export const approveBilling = (id) =>
+  unwrap(API.post(`/admin/billing/${id}/approve`));
+export const rejectBilling = (id, reason) =>
+  unwrap(API.post(`/admin/billing/${id}/reject`, { reason }));
 
 // REPORTS
 export const getReports = (params) =>
