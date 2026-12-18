@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { getSettings, updateSettings, updateMyAccount, fileUrl } from "../../services/adminApi";
+import { HEADING_FONTS, BODY_FONTS } from "../../utils/fonts.js";
 
 const emptyBranding = {
   name: "",
@@ -21,6 +22,8 @@ const emptySeo = {
   metaKeywords: "",
   gaId: "",
 };
+
+const emptyTheme = { headingFont: "", bodyFont: "" };
 
 const emptyPayment = {
   razorpayEnabled: true,
@@ -89,6 +92,9 @@ export default function AdminSettings() {
   const [seo, setSeo] = useState(emptySeo);
   const [savingSeo, setSavingSeo] = useState(false);
 
+  const [theme, setTheme] = useState(emptyTheme);
+  const [savingTheme, setSavingTheme] = useState(false);
+
   const [payment, setPayment] = useState(emptyPayment);
   const [qrFile, setQrFile] = useState(null);
   const [savingPayment, setSavingPayment] = useState(false);
@@ -110,6 +116,7 @@ export default function AdminSettings() {
         setSettings(data);
         if (data.branding) setBranding({ ...emptyBranding, ...data.branding });
         if (data.seo) setSeo({ ...emptySeo, ...data.seo });
+        if (data.theme) setTheme({ ...emptyTheme, ...data.theme });
         if (data.payment) setPayment(flattenPayment(data.payment));
         if (data.sms) setSms(flattenSms(data.sms));
       })
@@ -166,6 +173,23 @@ export default function AdminSettings() {
       toast.error(err.message || "Failed to update SEO settings");
     } finally {
       setSavingSeo(false);
+    }
+  };
+
+  const saveTheme = async (e) => {
+    e.preventDefault();
+    setSavingTheme(true);
+    try {
+      const fd = new FormData();
+      Object.entries(theme).forEach(([key, value]) => fd.append(key, value));
+      const updated = await updateSettings(fd);
+      setSettings(updated);
+      setTheme({ ...emptyTheme, ...updated.theme });
+      toast.success("Theme updated");
+    } catch (err) {
+      toast.error(err.message || "Failed to update theme");
+    } finally {
+      setSavingTheme(false);
     }
   };
 
@@ -402,6 +426,54 @@ export default function AdminSettings() {
           className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
         >
           {savingBranding ? "Saving…" : "Save branding"}
+        </button>
+      </form>
+
+      <form onSubmit={saveTheme} className="rounded-xl bg-white border border-gray-200 p-4 space-y-3">
+        <div>
+          <h2 className="text-sm font-medium text-gray-700">Fonts</h2>
+          <p className="text-xs text-gray-500">
+            Changes the typeface across the whole site. Leave on Default to keep the current look.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label className={labelClass}>Heading font</label>
+            <select
+              value={theme.headingFont}
+              onChange={(e) => setTheme({ ...theme, headingFont: e.target.value })}
+              className={inputClass}
+            >
+              {HEADING_FONTS.map((f) => (
+                <option key={f.value} value={f.value}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={labelClass}>Body font</label>
+            <select
+              value={theme.bodyFont}
+              onChange={(e) => setTheme({ ...theme, bodyFont: e.target.value })}
+              className={inputClass}
+            >
+              {BODY_FONTS.map((f) => (
+                <option key={f.value} value={f.value}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={savingTheme}
+          className="rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm px-4 py-2 disabled:opacity-60"
+        >
+          {savingTheme ? "Saving…" : "Save fonts"}
         </button>
       </form>
 

@@ -79,7 +79,7 @@ export default function Register() {
               </p>
             </div>
 
-            <h1 className="text-4xl font-serif leading-tight">
+            <h1 className="text-4xl leading-tight">
               Start Your Journey <br />
               <span className="text-gold-400">to Forever</span>
             </h1>

@@ -23,8 +23,21 @@
   --color-gold-600: #a9841d;
 }
 
+/* Admin-chosen fonts (Settings > Branding > Theme). Defaults are Tailwind's
+   own font-serif/font-sans stacks, so an unconfigured deployment looks
+   exactly as it always has — BrandContext.jsx only overrides these once an
+   admin actually picks something, via document.documentElement.style. */
+:root {
+  --font-heading: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
 body {
   background-color: #f9fafb;
+  font-family: var(--font-body);
 }
 
 button:not(:disabled),

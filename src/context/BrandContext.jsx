@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { BRAND as STATIC_BRAND } from "../config/brand.js";
 import { API_BASE_URL, IMAGE_BASE_URL } from "../services/config.js";
 import { generateShades, applyShades } from "../utils/colorShades.js";
+import { googleFontsHref } from "../utils/fonts.js";
 
 // What the app renders until the DB fetch below resolves, and what it
 // falls back to if that fetch fails — src/config/brand.js's env-var
@@ -28,9 +29,29 @@ const DEFAULT_STATE = {
     metaKeywords: "matrimony, matrimonial site, marriage bureau, find bride, find groom",
     gaId: "",
   },
+  theme: { headingFont: "", bodyFont: "" },
 };
 
 const BrandCtx = createContext(DEFAULT_STATE);
+
+// Loads a Google Font <link> once per family and points the matching CSS
+// variable at it. "" (default) does nothing — the CSS variable then falls
+// back to the stack already defined in index.css.
+function loadGoogleFont(name, cssVar) {
+  if (!name) return;
+  window.__loadedFonts = window.__loadedFonts || new Set();
+  if (!window.__loadedFonts.has(name)) {
+    const href = googleFontsHref(name);
+    if (!href) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+    window.__loadedFonts.add(name);
+  }
+  const fallback = cssVar === "--font-heading" ? "serif" : "sans-serif";
+  document.documentElement.style.setProperty(cssVar, `"${name}", ${fallback}`);
+}
 
 function loadGoogleAnalytics(gaId) {
   if (!gaId || window.__loadedGaId === gaId) return;
@@ -68,6 +89,7 @@ export function BrandProvider({ children }) {
         const data = await res.json();
         const b = data.branding || {};
         const seo = data.seo || {};
+        const theme = data.theme || {};
 
         setBrand({
           name: b.name || DEFAULT_STATE.name,
@@ -88,11 +110,17 @@ export function BrandProvider({ children }) {
             metaKeywords: seo.metaKeywords || DEFAULT_STATE.seo.metaKeywords,
             gaId: seo.gaId || "",
           },
+          theme: {
+            headingFont: theme.headingFont || "",
+            bodyFont: theme.bodyFont || "",
+          },
         });
 
         if (b.primaryColor) applyShades("brand", generateShades(b.primaryColor));
         if (b.goldColor) applyShades("gold", generateShades(b.goldColor));
         loadGoogleAnalytics(seo.gaId);
+        loadGoogleFont(theme.headingFont, "--font-heading");
+        loadGoogleFont(theme.bodyFont, "--font-body");
       } catch {
         // Keep DEFAULT_STATE — a failed fetch should never blank the site.
       }
