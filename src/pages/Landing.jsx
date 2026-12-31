@@ -52,7 +52,7 @@ const FEATURES = [
   { icon: Smartphone, title: "Mobile Verified", desc: "OTP-verified mobile numbers keep fake and duplicate accounts out." },
   { icon: HeartHandshake, title: "Trusted Matchmaking", desc: "Thoughtful matching built around family values, not just swipes." },
   { icon: Headset, title: "Dedicated Support", desc: "A real support team is here to help at every step of your journey." },
-  { icon: Sparkles, title: "Success Stories", desc: "Thousands of happy couples found each other right here." },
+  { icon: Sparkles, title: "Real Matchmaking", desc: "Thoughtfully built matchmaking focused on genuine, lasting connections." },
 ];
 
 export default function Landing() {
@@ -159,8 +159,8 @@ export default function Landing() {
           </h1>
 
           <p className="mt-6 max-w-2xl mx-auto text-lg text-gray-600">
-            Join thousands of families who trust {brand.name} for secure, verified, and
-            genuine matchmaking — built around privacy and real family values.
+            Join {brand.name} for secure, verified, and genuine matchmaking —
+            built around privacy and real family values.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -178,14 +178,10 @@ export default function Landing() {
             </Link>
           </div>
 
-          <div className="mt-16 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl mx-auto">
+          <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-8 max-w-sm mx-auto">
             <div>
               <p className="text-2xl sm:text-3xl font-bold text-brand-700">100%</p>
               <p className="text-xs sm:text-sm text-gray-500 mt-1">Verified Profiles</p>
-            </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-bold text-brand-700">10M+</p>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">Happy Matches</p>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl font-bold text-brand-700">Privacy</p>
