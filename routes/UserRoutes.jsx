@@ -9,6 +9,7 @@ import AdminLayout from "../src/components/admin/AdminLayout.jsx";
 // Every page below is loaded on demand, per route, instead of all being
 // bundled into the initial download — a first-time visitor to /login no
 // longer pays for the admin panel, chat, or every other page in the app.
+const Landing = lazy(() => import("../src/pages/Landing.jsx"));
 const Register = lazy(() => import("../src/pages/Register.jsx"));
 const Login = lazy(() => import("../src/pages/Login.jsx"));
 const ResetPassword = lazy(() => import("../src/pages/ResetPassword.jsx"));
@@ -58,6 +59,14 @@ export default function UserRoutes() {
   return (
     <Suspense fallback={<PageFallback />}>
       <Routes>
+        {/*
+          PUBLIC LANDING PAGE — the site's actual homepage. Not wrapped in
+          MainLayout: that shell renders the logged-in member Sidebar, which
+          makes no sense for an anonymous visitor or a crawler. Redirects
+          already-logged-in users straight to /dashboard (see Landing.jsx).
+        */}
+        <Route path="/" element={<Landing />} />
+
         {/* AUTH */}
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
@@ -87,7 +96,6 @@ export default function UserRoutes() {
         {/*  PROTECTED ROUTES */}
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
-            <Route path="/" element={<Dashboard />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/matches" element={<Matches />} />
             <Route path="/profile" element={<Profile />} />
